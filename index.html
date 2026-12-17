@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind CSS Landing Page</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="m-0 p-0 bg-[#E7DED0] text-[#4f2c1d] antialiased">
+
+  <!-- 1. Responsive Navigation Bar -->
+  <nav class="bg-[#fd5000] text-white shadow-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-6 py-4">
+      <a href="#" class="text-xl font-bold tracking-wide">Logo</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="nav-toggle"
+        type="button"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+        class="inline-flex items-center justify-center rounded-md p-2 text-white hover:bg-[#4f2c1d]/20 focus:outline-none md:hidden"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Navigation Links -->
+      <div id="nav-menu" class="hidden w-full md:flex md:w-auto md:items-center">
+        <ul class="mt-4 flex flex-col space-y-2 md:mt-0 md:flex-row md:space-y-0 md:space-x-6">
+          <li><a href="#" class="block py-1 font-medium transition-colors hover:text-[#f5c163]">Home</a></li>
+          <li><a href="#about" class="block py-1 font-medium transition-colors hover:text-[#f5c163]">About</a></li>
+          <li><a href="#contact" class="block py-1 font-medium transition-colors hover:text-[#f5c163]">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Full-Viewport Hero Header with Dark Overlay -->
+  <header
+    class="hero-banner relative flex min-h-[calc(100vh-60px)] items-center justify-center bg-cover bg-center bg-no-repeat px-4 text-center"
+  >
+    <!-- Semi-Transparent Espresso Overlay -->
+    <div class="absolute inset-0 bg-[#4f2c1d]/75"></div>
+
+    <!-- Hero Title, Text, and CTA Button -->
+    <div class="relative z-10 max-w-2xl">
+      <h1 class="mb-4 text-4xl font-bold text-[#f5c163] md:text-5xl">
+        Welcome to the Landing Page!
+      </h1>
+      <p class="mb-8 text-lg leading-relaxed text-[#E7DED0] md:text-xl">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+      </p>
+      <a
+        href="#features"
+        class="inline-block rounded border border-[#fd5000] bg-[#fd5000] px-6 py-3 font-semibold text-white transition-colors hover:border-[#f5c163] hover:bg-[#AD3E15]"
+      >
+        Tell Me More!
+      </a>
+    </div>
+  </header>
+
+  <!-- 3. Three-Column Feature & Contact Section -->
+  <section id="features" class="mx-auto max-w-6xl px-6 py-16">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+      
+      <!-- Column 1 -->
+      <div>
+        <h3 class="mb-4 text-xl font-bold uppercase tracking-wide text-[#4f2c1d]">Lorem ipsum</h3>
+        <img
+          src="images/feature-1.jpg"
+          alt="First local feature preview"
+          class="mb-4 h-48 w-full rounded-lg border border-[#4f2c1d]/15 object-cover shadow-md"
+        />
+        <p class="text-sm leading-relaxed text-[#4f2c1d]/85">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+        </p>
+      </div>
+
+      <!-- Column 2 -->
+      <div>
+        <h3 class="mb-4 text-xl font-bold uppercase tracking-wide text-[#4f2c1d]">Lorem ipsum</h3>
+        <img
+          src="images/feature-2.jpg"
+          alt="Second local feature preview"
+          class="mb-4 h-48 w-full rounded-lg border border-[#4f2c1d]/15 object-cover shadow-md"
+        />
+        <p class="text-sm leading-relaxed text-[#4f2c1d]/85">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+        </p>
+      </div>
+
+      <!-- Column 3: Contact Form -->
+      <div id="contact">
+        <h3 class="mb-4 text-xl font-bold uppercase tracking-wide text-[#4f2c1d]">Get in Touch!</h3>
+        <form class="space-y-4">
+          <input
+            type="text"
+            placeholder="Name"
+            class="w-full rounded border border-[#4f2c1d]/25 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+          />
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full rounded border border-[#4f2c1d]/25 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+          />
+          <textarea
+            rows="4"
+            placeholder="Your Message"
+            class="w-full rounded border border-[#4f2c1d]/25 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+          ></textarea>
+          <button
+            type="submit"
+            class="w-full rounded border border-[#AD3E15] bg-[#AD3E15] py-2.5 font-semibold text-white transition-colors hover:border-[#4f2c1d] hover:bg-[#4f2c1d]"
+          >
+            Send
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. Four-Column Team Section -->
+  <section id="about" class="border-y border-[#4f2c1d]/10 bg-[#f5c163]/35 py-16">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
+        
+        <div class="text-center">
+          <img
+            src="images/team-1.jpg"
+            alt="Jane Doe"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          />
+          <h4 class="text-lg font-bold text-[#4f2c1d]">Jane Doe</h4>
+          <p class="text-sm italic text-[#AD3E15]">Lead Designer</p>
+        </div>
+
+        <div class="text-center">
+          <img
+            src="images/team-2.jpg"
+            alt="John Doe"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          />
+          <h4 class="text-lg font-bold text-[#4f2c1d]">John Doe</h4>
+          <p class="text-sm italic text-[#AD3E15]">Frontend Architect</p>
+        </div>
+
+        <div class="text-center">
+          <img
+            src="images/team-3.jpg"
+            alt="Sarah Smith"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          />
+          <h4 class="text-lg font-bold text-[#4f2c1d]">Sarah Smith</h4>
+          <p class="text-sm italic text-[#AD3E15]">Product Strategist</p>
+        </div>
+
+        <div class="text-center">
+          <img
+            src="images/team-4.jpg"
+            alt="Mike Johnson"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          />
+          <h4 class="text-lg font-bold text-[#4f2c1d]">Mike Johnson</h4>
+          <p class="text-sm italic text-[#AD3E15]">Full-Stack Developer</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Two-Column Footer -->
+  <footer class="bg-[#4f2c1d] pt-12 pb-6 text-[#E7DED0]">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <!-- Left Column (8 of 12 columns) -->
+        <div class="md:col-span-8">
+          <h6 class="mb-3 text-sm font-bold uppercase tracking-wider text-[#f5c163]">Additional Information</h6>
+          <p class="mb-3 text-sm leading-relaxed">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+          </p>
+          <p class="text-sm leading-relaxed">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+          </p>
+        </div>
+
+        <!-- Right Column (4 of 12 columns) -->
+        <div class="md:col-span-4">
+          <h6 class="mb-3 text-sm font-bold uppercase tracking-wider text-[#f5c163]">Contact</h6>
+          <p class="text-sm leading-relaxed">
+            1640 Riverside Drive, Hill Valley, California<br />
+            info@mywebsite.com<br />
+            + 01 234 567 88<br />
+            + 01 234 567 89
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-[#F58245]/30 pt-6 text-center text-xs text-[#E7DED0]/70">
+        &copy; 2026 Copyright: MyWebsite.com
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. Native HTML <dialog> Modal -->
+  <dialog
+    id="demo-modal"
+    class="m-auto w-full max-w-md rounded-xl border-2 border-[#F58245] bg-[#E7DED0] p-0 shadow-2xl"
+  >
+    <div class="p-6 text-center">
+      <div class="flex justify-end">
+        <button
+          id="close-modal"
+          type="button"
+          aria-label="Close modal"
+          class="text-2xl leading-none text-[#4f2c1d]/70 hover:text-[#fd5000]"
+        >
+          &times;
+        </button>
+      </div>
+      <img
+        src="images/newsletter.jpg"
+        alt="Newsletter"
+        class="mx-auto mb-4 h-16 w-16 rounded-full border-2 border-[#fd5000] object-cover"
+      />
+      <h3 class="mb-2 text-2xl font-bold text-[#4f2c1d]">Subscribe to our newsletter</h3>
+      <p class="mb-6 text-sm text-[#4f2c1d]/85">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu.
+      </p>
+      <form method="dialog" class="flex flex-col gap-2 sm:flex-row">
+        <input
+          type="email"
+          placeholder="Enter email"
+          required
+          class="flex-1 rounded border border-[#4f2c1d]/30 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="rounded bg-[#fd5000] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#AD3E15]"
+        >
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    // 1. Toggle Mobile Navigation Menu
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    navToggle.addEventListener('click', () => {
+      const isHidden = navMenu.classList.toggle('hidden');
+      navToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // 2. Open Newsletter Modal After 2 Seconds
+    const modal = document.getElementById('demo-modal');
+    const closeModal = document.getElementById('close-modal');
+
+    setTimeout(() => {
+      modal.showModal();
+    }, 2000);
+
+    // Close via 'X' button or clicking outside the dialog box
+    closeModal.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+/* Custom Color Palette Tokens */
+:root {
+  --color-brand: #fd5000;
+  --color-espresso: #4f2c1d;
+  --color-amber: #f5c163;
+  --color-coral: #F58245;
+  --color-rust: #AD3E15;
+  --color-surface: #E7DED0;
+}
+
+/* Base Page Defaults */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-espresso);
+}
+
+/* Custom Hero Background Image Rule */
+.hero-banner {
+  background-image: url("images/hero-bg.jpg");
+  background-color: var(--color-espresso);
+}
+
+/* Custom Dialog Backdrop */
+dialog::backdrop {
+  background-color: rgba(79, 44, 29, 0.72);
+}

@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build a Responsive Landing Page with Tailwind CSS | Student Tutorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS v4 Play CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- External Stylesheet Architecture (demonstrated for students and linked here) -->
+  <link rel="stylesheet" href="styles.css" />
+  <style type="text/tailwindcss">
+    @theme {
+      --color-brand: #fd5000;
+      --color-espresso: #4f2c1d;
+      --color-amber: #f5c163;
+      --color-coral: #F58245;
+      --color-rust: #AD3E15;
+      --color-surface: #E7DED0;
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Subtle custom scrollbar for code blocks */
+    pre::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    pre::-webkit-scrollbar-track {
+      background: #2b1810;
+      border-radius: 0 0 0.5rem 0.5rem;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #4f2c1d;
+      border-radius: 9999px;
+    }
+    pre::-webkit-scrollbar-thumb:hover {
+      background: #AD3E15;
+    }
+  </style>
+</head>
+<body class="m-0 p-0 bg-surface font-sans text-espresso antialiased selection:bg-brand selection:text-white">
+
+  <!-- 1. Responsive Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-brand text-white shadow-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5 text-lg font-bold tracking-wide sm:text-xl">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-espresso/25 text-sm font-extrabold text-white">TW</span>
+        <span>Tailwind Tutorial</span>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="nav-toggle"
+        type="button"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+        class="inline-flex items-center justify-center rounded-lg p-2.5 text-white hover:bg-espresso/20 focus:outline-none md:hidden"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Navigation Links -->
+      <div id="nav-menu" class="hidden w-full md:flex md:w-auto md:items-center">
+        <ul class="mt-3 flex flex-col space-y-1 border-t border-white/25 pt-3 md:mt-0 md:flex-row md:items-center md:space-y-0 md:space-x-6 md:border-0 md:pt-0">
+          <li><a href="#overview" class="block rounded-md px-2 py-1.5 text-sm font-medium transition-colors hover:bg-espresso/20 md:hover:bg-transparent md:hover:text-amber">Overview</a></li>
+          <li><a href="#step-1" class="block rounded-md px-2 py-1.5 text-sm font-medium transition-colors hover:bg-espresso/20 md:hover:bg-transparent md:hover:text-amber">Steps 1–5</a></li>
+          <li><a href="#step-6" class="block rounded-md px-2 py-1.5 text-sm font-medium transition-colors hover:bg-espresso/20 md:hover:bg-transparent md:hover:text-amber">Steps 6–9</a></li>
+          <li><a href="#complete-code" class="block rounded-md px-2 py-1.5 text-sm font-medium transition-colors hover:bg-espresso/20 md:hover:bg-transparent md:hover:text-amber">Source Files</a></li>
+          <li>
+            <button
+              type="button"
+              data-open-preview
+              class="mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-espresso px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber hover:text-espresso md:mt-0 md:w-auto"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              Live Demo
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Hero Header Banner -->
+  <header
+    class="relative flex min-h-[460px] items-center justify-center bg-espresso bg-cover bg-center bg-no-repeat px-4 py-16 text-center sm:px-6"
+    style="background-image: radial-gradient(circle at 20% 20%, rgba(253, 80, 0, 0.35), transparent 55%), radial-gradient(circle at 80% 80%, rgba(245, 193, 99, 0.25), transparent 50%), linear-gradient(135deg, #4f2c1d 0%, #2b1810 100%);"
+  >
+    <!-- Semi-Transparent Espresso Overlay -->
+    <div class="absolute inset-0 bg-[#2b1810]/55"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 mx-auto max-w-3xl">
+      <span class="mb-4 inline-block rounded-full border border-amber/60 bg-espresso/80 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-amber">
+        Web Development Lab • Tailwind CSS v4 + External Stylesheet
+      </span>
+      <h1 class="mb-4 text-3xl font-extrabold tracking-tight text-brand sm:text-5xl">
+        Build a Responsive Landing Page with Tailwind CSS
+      </h1>
+      <p class="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-surface sm:text-lg">
+        Learn how utility-first Tailwind CSS replaces traditional Bootstrap components. Follow nine structured steps to organize a local <code class="rounded bg-white/15 px-1.5 py-0.5 font-mono text-sm text-amber">images/</code> folder, link an external <code class="rounded bg-white/15 px-1.5 py-0.5 font-mono text-sm text-amber">styles.css</code> file, and build a complete responsive landing page.
+      </p>
+      <div class="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+        <a
+          href="#step-1"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-brand bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors hover:border-amber hover:bg-rust hover:text-white sm:w-auto sm:text-base"
+        >
+          Start Step 1
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+        <button
+          type="button"
+          data-open-preview
+          class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-amber/80 bg-espresso/70 px-6 py-3.5 text-sm font-semibold text-amber backdrop-blur-xs transition-colors hover:bg-amber hover:text-espresso sm:w-auto sm:text-base"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Preview Finished Page
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Overview Banner -->
+  <section id="overview" class="border-b border-espresso/15 bg-amber/35 px-4 py-8 sm:px-6">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
+      <div class="rounded-xl border border-espresso/15 bg-white/90 p-5 shadow-xs">
+        <div class="mb-2 flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/15 font-bold text-rust">1</span>
+          <h2 class="text-base font-bold text-espresso">External <code class="font-mono text-sm">styles.css</code> File</h2>
+        </div>
+        <p class="text-sm leading-relaxed text-espresso/85">
+          Separates your custom <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-xs text-espresso">@theme</code> color tokens and hero background image CSS into <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-xs text-espresso">styles.css</code> while keeping Tailwind's Play CDN in <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-xs text-espresso">index.html</code>.
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-espresso/15 bg-white/90 p-5 shadow-xs">
+        <div class="mb-2 flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/15 font-bold text-rust">2</span>
+          <h2 class="text-base font-bold text-espresso">Local <code class="font-mono text-sm">images/</code> Folder</h2>
+        </div>
+        <p class="text-sm leading-relaxed text-espresso/85">
+          Teaches proper asset management by storing hero, feature, team, and newsletter graphics locally inside a dedicated <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-xs text-espresso">images/</code> directory.
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-espresso/15 bg-white/90 p-5 shadow-xs">
+        <div class="mb-2 flex items-center gap-2.5">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/15 font-bold text-rust">3</span>
+          <h2 class="text-base font-bold text-espresso">Native Browser APIs</h2>
+        </div>
+        <p class="text-sm leading-relaxed text-espresso/85">
+          Replaces heavy Bootstrap JS plugins with CSS viewport math, responsive prefixes, and the accessible HTML <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-xs text-espresso">&lt;dialog&gt;</code> element.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Main Two-Column Tutorial Layout -->
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+
+      <!-- Left Sticky Sidebar: Table of Contents & Student Progress Tracker -->
+      <aside class="lg:sticky lg:top-20 lg:col-span-4 xl:col-span-3">
+        <div class="rounded-2xl border border-espresso/15 bg-white p-5 shadow-sm">
+          <div class="mb-4 flex items-center justify-between border-b border-espresso/15 pb-3">
+            <div>
+              <h2 class="text-base font-bold text-espresso">Lab Progress</h2>
+              <p class="text-xs text-espresso/70">Check off each step as you build</p>
+            </div>
+            <span id="progress-badge" class="rounded-full bg-amber/40 px-2.5 py-1 text-xs font-bold text-espresso">
+              0 / 9 Done
+            </span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mb-5 h-2.5 w-full overflow-hidden rounded-full bg-surface">
+            <div id="progress-bar" class="h-full w-0 rounded-full bg-brand transition-all duration-300"></div>
+          </div>
+
+          <!-- Interactive Checklist & Jump Links -->
+          <nav aria-label="Tutorial steps">
+            <ul id="toc-list" class="space-y-1 text-sm">
+              <li class="toc-item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface">
+                <input type="checkbox" id="chk-step-1" data-step-check="step-1" class="h-4 w-4 cursor-pointer rounded border-espresso/30 accent-brand" />
+                <a href="#step-1" data-toc-link="step-1" class="flex-1 font-medium text-espresso hover:text-rust">1. Setup HTML &amp; styles.css</a>
+              </li>
+              <li class="toc-item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface">
+                <input type="checkbox" id="chk-step-2" data-step-check="step-2" class="h-4 w-4 cursor-pointer rounded border-espresso/30 accent-brand" />
+                <a href="#step-2" data-toc-link="step-2" class="flex-1 font-medium text-espresso hover:text-rust">2. Local images/ Folder</a>
+              </li>
+              <li class="toc-item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface">
+                <input type="checkbox" id="chk-step-3" data-step-check="step-3" class="h-4 w-4 cursor-pointer rounded border-espresso/30 accent-brand" />
+                <a href="#step-3" data-toc-link="step-3" class="flex-1 font-medium text-espresso hover:text-rust">3. Responsive Navigation Bar</a>
+              </li>
+              <li class="toc-item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface">
+                <input type="checkbox" id="chk-step-4" data-step-check="step-4" class="h-4 w-4 cursor-pointer rounded border-espresso/30 accent-brand" />
+                <a href="#step-4" data-toc-link="step-4" class="flex-1 font-medium text-espresso hover:text-rust">4. Full-Screen Hero &amp; Overlay</a>
+              </li>
+              <li class="toc-item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface">
+                <input type="checkbox" id="chk-step-5" data-step-check="step-5" class="h-4 w-4 cursor-pointer rounded border-espresso/30 accent-brand" />
+                <a href="#step-5" data-toc-link="step-5" class="flex-1 font-medium text-espresso hover:text-rust">5. Feature &amp; Contact Grid</a>
+              </li>
+              <li class="toc-item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface">
+                <input type="checkbox" id="chk-step-6" data-step-check="step-6" class="h-4 w-4 cursor-pointer rounded border-espresso/30 accent-brand" />
+                <a href="#step-6" data-toc-link="step-6" class="flex-1 font-medium text-espresso hover:text-rust">6. Four-Column Team Section</a>
+              </li>
+              <li class="toc-item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface">
+                <input type="checkbox" id="chk-step-7" data-step-check="step-7" class="h-4 w-4 cursor-pointer rounded border-espresso/30 accent-brand" />
+                <a href="#step-7" data-toc-link="step-7" class="flex-1 font-medium text-espresso hover:text-rust">7. Two-Column Footer</a>
+              </li>
+              <li class="toc-item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface">
+                <input type="checkbox" id="chk-step-8" data-step-check="step-8" class="h-4 w-4 cursor-pointer rounded border-espresso/30 accent-brand" />
+                <a href="#step-8" data-toc-link="step-8" class="flex-1 font-medium text-espresso hover:text-rust">8. Newsletter Modal &amp; JS</a>
+              </li>
+              <li class="toc-item flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface">
+                <input type="checkbox" id="chk-step-9" data-step-check="step-9" class="h-4 w-4 cursor-pointer rounded border-espresso/30 accent-brand" />
+                <a href="#step-9" data-toc-link="step-9" class="flex-1 font-medium text-espresso hover:text-rust">9. Deploy Your Project</a>
+              </li>
+              <li class="mt-2 border-t border-espresso/15 pt-2">
+                <a href="#complete-code" data-toc-link="complete-code" class="flex items-center gap-2 rounded-lg px-2.5 py-2 font-semibold text-rust transition-colors hover:bg-surface">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                  Complete Source Files
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Sidebar Quick Actions -->
+          <div class="mt-5 space-y-2 border-t border-espresso/15 pt-4">
+            <button
+              type="button"
+              data-open-preview
+              class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rust"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              Preview Finished Page
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="sidebar-download-html-btn"
+                class="flex items-center justify-center gap-1 rounded-lg border border-espresso/25 bg-surface px-2.5 py-2 text-xs font-semibold text-espresso transition-colors hover:bg-espresso hover:text-white"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                index.html
+              </button>
+              <button
+                type="button"
+                id="sidebar-download-css-btn"
+                class="flex items-center justify-center gap-1 rounded-lg border border-espresso/25 bg-surface px-2.5 py-2 text-xs font-semibold text-espresso transition-colors hover:bg-espresso hover:text-white"
+              >
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                styles.css
+              </button>
+            </div>
+            <button
+              type="button"
+              id="reset-progress-btn"
+              class="w-full pt-1 text-center text-xs text-espresso/65 underline hover:text-rust"
+            >
+              Reset Checklist Progress
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Content Column: Steps 1 to 9 + Full Source -->
+      <div class="space-y-10 lg:col-span-8 xl:col-span-9">
+
+        <!-- STEP 1 -->
+        <article id="step-1" class="scroll-mt-24 rounded-2xl border border-espresso/15 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-md bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rust">Step 1 of 9</span>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-espresso/20 bg-surface px-3 py-1.5 text-xs font-semibold text-espresso hover:border-coral">
+              <input type="checkbox" data-step-sync="step-1" class="h-4 w-4 rounded accent-brand" />
+              Mark Step Complete
+            </label>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold text-espresso">Project Setup, Base HTML &amp; External <code class="font-mono text-xl text-rust">styles.css</code></h2>
+          <p class="mb-4 leading-relaxed text-espresso/90">
+            Create a new folder on your computer called <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">tailwind-landing-page</code>. Inside that folder, create two blank files: <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">index.html</code> and <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">styles.css</code>.
+          </p>
+          <p class="mb-5 leading-relaxed text-espresso/90">
+            In <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">index.html</code>, load the <strong>Tailwind Play CDN</strong> script so you do not need Node.js or build tools, and link your external <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">styles.css</code> file right below it. Keeping custom CSS rules and theme color tokens in <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">styles.css</code> keeps your HTML markup clean and modular.
+          </p>
+
+          <!-- Code Container 1A: index.html -->
+          <div class="mb-5 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">index.html — Base Setup</span>
+              <button type="button" data-copy-target="code-step-1-html" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy HTML
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-step-1-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Tailwind CSS Landing Page&lt;/title&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+  &lt;link rel="stylesheet" href="styles.css" /&gt;
+&lt;/head&gt;
+&lt;body class="m-0 p-0 bg-surface text-espresso antialiased"&gt;
+
+  &lt;!-- Page sections will go here --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+
+          <p class="mb-4 leading-relaxed text-espresso/90">
+            Next, open <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">styles.css</code> and define our warm terracotta and espresso color palette using CSS custom properties, along with custom helper classes (such as <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">.hero-banner</code> for the hero background image and custom focus/backdrop styling).
+          </p>
+
+          <!-- Code Container 1B: styles.css -->
+          <div class="mb-5 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">styles.css — External Stylesheet</span>
+              <button type="button" data-copy-target="code-step-1-css" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy CSS
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-step-1-css">/* Custom Color Palette Tokens */
+:root {
+  --color-brand: #fd5000;
+  --color-espresso: #4f2c1d;
+  --color-amber: #f5c163;
+  --color-coral: #F58245;
+  --color-rust: #AD3E15;
+  --color-surface: #E7DED0;
+}
+
+/* Base Page Defaults */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-espresso);
+}
+
+/* Custom Hero Background Image Rule */
+.hero-banner {
+  background-image: url("images/hero-bg.jpg");
+  background-color: var(--color-espresso);
+}
+
+/* Custom Dialog Backdrop */
+dialog::backdrop {
+  background-color: rgba(79, 44, 29, 0.72);
+}</code></pre>
+          </div>
+
+          <div class="rounded-xl border border-coral/40 bg-surface p-4">
+            <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-espresso">Why separate <code class="font-mono">styles.css</code>?</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-sm text-espresso/90">
+              <li><code class="font-mono font-semibold text-rust">&lt;link rel="stylesheet" href="styles.css" /&gt;</code>: Connects your external stylesheet so multiple pages in a site can share the exact same color variables and custom rules.</li>
+              <li><code class="font-mono font-semibold text-rust">.hero-banner</code>: Moves the local <code class="font-mono text-xs">url("images/hero-bg.jpg")</code> declaration out of inline <code class="font-mono text-xs">style=""</code> attributes and into clean CSS.</li>
+              <li><strong>Color Tokens:</strong> Centralizes <code class="font-mono text-xs">#fd5000</code>, <code class="font-mono text-xs">#4f2c1d</code>, <code class="font-mono text-xs">#f5c163</code>, <code class="font-mono text-xs">#F58245</code>, <code class="font-mono text-xs">#AD3E15</code>, and <code class="font-mono text-xs">#E7DED0</code> in one place.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STEP 2: NEW LOCAL IMAGES FOLDER STEP -->
+        <article id="step-2" class="scroll-mt-24 rounded-2xl border border-espresso/15 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-md bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rust">Step 2 of 9</span>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-espresso/20 bg-surface px-3 py-1.5 text-xs font-semibold text-espresso hover:border-coral">
+              <input type="checkbox" data-step-sync="step-2" class="h-4 w-4 rounded accent-brand" />
+              Mark Step Complete
+            </label>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold text-espresso">Set Up a Local <code class="font-mono text-xl text-rust">images/</code> Folder</h2>
+          <p class="mb-4 leading-relaxed text-espresso/90">
+            Relying on external stock image URLs in production can break your layout if a third-party link changes or goes offline. Inside your <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">tailwind-landing-page</code> project folder, create a subfolder named <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">images</code> and save eight local images inside it.
+          </p>
+
+          <!-- Folder Tree Diagram -->
+          <div class="mb-5 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">Project Directory Structure</span>
+              <span class="rounded bg-espresso px-2.5 py-0.5 font-mono text-xs text-surface">8 Local Assets</span>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code>tailwind-landing-page/
+├── index.html              # Main HTML document
+├── styles.css              # External stylesheet &amp; custom theme variables
+└── images/                 # Local image assets folder
+    ├── hero-bg.jpg         # Full-screen hero background (1920x1080 recommended)
+    ├── feature-1.jpg       # First feature card photo (800x600 recommended)
+    ├── feature-2.jpg       # Second feature card photo (800x600 recommended)
+    ├── team-1.jpg          # Team member 1 portrait (square 400x400)
+    ├── team-2.jpg          # Team member 2 portrait (square 400x400)
+    ├── team-3.jpg          # Team member 3 portrait (square 400x400)
+    ├── team-4.jpg          # Team member 4 portrait (square 400x400)
+    └── newsletter.jpg      # Modal header icon/photo (200x200)</code></pre>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-coral/40 bg-surface p-4">
+              <h3 class="mb-1.5 text-sm font-bold text-espresso">Relative Paths in HTML</h3>
+              <p class="text-xs leading-relaxed text-espresso/85">
+                Because <code class="font-mono font-semibold text-rust">index.html</code> sits beside the <code class="font-mono font-semibold text-rust">images/</code> folder, reference images with <code class="font-mono text-espresso">src="images/feature-1.jpg"</code> (no leading slash).
+              </p>
+            </div>
+            <div class="rounded-xl border border-coral/40 bg-surface p-4">
+              <h3 class="mb-1.5 text-sm font-bold text-espresso">Relative Paths in <code class="font-mono">styles.css</code></h3>
+              <p class="text-xs leading-relaxed text-espresso/85">
+                Because <code class="font-mono font-semibold text-rust">styles.css</code> is also in the root folder alongside <code class="font-mono font-semibold text-rust">images/</code>, use <code class="font-mono text-espresso">url("images/hero-bg.jpg")</code>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 3 -->
+        <article id="step-3" class="scroll-mt-24 rounded-2xl border border-espresso/15 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-md bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rust">Step 3 of 9</span>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-espresso/20 bg-surface px-3 py-1.5 text-xs font-semibold text-espresso hover:border-coral">
+              <input type="checkbox" data-step-sync="step-3" class="h-4 w-4 rounded accent-brand" />
+              Mark Step Complete
+            </label>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold text-espresso">Add a Responsive Navigation Bar</h2>
+          <p class="mb-5 leading-relaxed text-espresso/90">
+            Add the <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">&lt;nav&gt;</code> element right inside the opening <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">&lt;body&gt;</code> tag using our primary brand orange (<code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">bg-[#fd5000]</code>). On desktop screens (<code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">md:</code> and wider, starting at 768px), the links sit horizontally on the right. On mobile screens, the links hide behind a hamburger button.
+          </p>
+
+          <div class="mb-5 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">index.html — Navigation Bar</span>
+              <button type="button" data-copy-target="code-step-3" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy Code
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-step-3">  &lt;nav class="bg-[#fd5000] text-white shadow-md"&gt;
+    &lt;div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-6 py-4"&gt;
+      &lt;a href="#" class="text-xl font-bold tracking-wide"&gt;Logo&lt;/a&gt;
+
+      &lt;!-- Mobile Hamburger Button --&gt;
+      &lt;button
+        id="nav-toggle"
+        type="button"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+        class="inline-flex items-center justify-center rounded-md p-2 text-white hover:bg-[#4f2c1d]/20 focus:outline-none md:hidden"
+      &gt;
+        &lt;svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"&gt;
+          &lt;path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /&gt;
+        &lt;/svg&gt;
+      &lt;/button&gt;
+
+      &lt;!-- Navigation Links --&gt;
+      &lt;div id="nav-menu" class="hidden w-full md:flex md:w-auto md:items-center"&gt;
+        &lt;ul class="mt-4 flex flex-col space-y-2 md:mt-0 md:flex-row md:space-y-0 md:space-x-6"&gt;
+          &lt;li&gt;&lt;a href="#" class="block py-1 font-medium transition-colors hover:text-[#f5c163]"&gt;Home&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#about" class="block py-1 font-medium transition-colors hover:text-[#f5c163]"&gt;About&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="#contact" class="block py-1 font-medium transition-colors hover:text-[#f5c163]"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;</code></pre>
+          </div>
+
+          <div class="rounded-xl border border-coral/40 bg-surface p-4">
+            <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-espresso">What these classes do:</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-sm text-espresso/90">
+              <li><code class="font-mono font-semibold text-rust">bg-[#fd5000] text-white</code>: Sets the vibrant brand orange navigation bar with high-contrast white links.</li>
+              <li><code class="font-mono font-semibold text-rust">hover:text-[#f5c163]</code>: Highlights navigation links in warm golden amber when hovered.</li>
+              <li><code class="font-mono font-semibold text-rust">hidden md:flex</code>: Hides the link container by default on mobile, then displays it as a flex row on medium screens (<code class="font-mono text-xs">768px</code>) and up.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STEP 4 -->
+        <article id="step-4" class="scroll-mt-24 rounded-2xl border border-espresso/15 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-md bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rust">Step 4 of 9</span>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-espresso/20 bg-surface px-3 py-1.5 text-xs font-semibold text-espresso hover:border-coral">
+              <input type="checkbox" data-step-sync="step-4" class="h-4 w-4 rounded accent-brand" />
+              Mark Step Complete
+            </label>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold text-espresso">Build the Full-Screen Hero Section with Overlay</h2>
+          <p class="mb-5 leading-relaxed text-espresso/90">
+            Next, add a <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">&lt;header&gt;</code> directly below the <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">&lt;nav&gt;</code>. Notice how we apply the <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">hero-banner</code> class defined in <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">styles.css</code> to load <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">images/hero-bg.jpg</code> without inline styles, and pair it with a semi-transparent deep espresso overlay (<code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">bg-[#4f2c1d]/75</code>).
+          </p>
+
+          <div class="mb-5 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">index.html — Hero Section</span>
+              <button type="button" data-copy-target="code-step-4" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy Code
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-step-4">  &lt;header
+    class="hero-banner relative flex min-h-[calc(100vh-60px)] items-center justify-center bg-cover bg-center bg-no-repeat px-4 text-center"
+  &gt;
+    &lt;!-- Semi-Transparent Espresso Overlay --&gt;
+    &lt;div class="absolute inset-0 bg-[#4f2c1d]/75"&gt;&lt;/div&gt;
+
+    &lt;!-- Hero Title, Text, and CTA Button --&gt;
+    &lt;div class="relative z-10 max-w-2xl"&gt;
+      &lt;h1 class="mb-4 text-4xl font-bold text-[#f5c163] md:text-5xl"&gt;
+        Welcome to the Landing Page!
+      &lt;/h1&gt;
+      &lt;p class="mb-8 text-lg leading-relaxed text-[#E7DED0] md:text-xl"&gt;
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+      &lt;/p&gt;
+      &lt;a
+        href="#features"
+        class="inline-block rounded border border-[#fd5000] bg-[#fd5000] px-6 py-3 font-semibold text-white transition-colors hover:border-[#f5c163] hover:bg-[#AD3E15]"
+      &gt;
+        Tell Me More!
+      &lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;</code></pre>
+          </div>
+
+          <div class="rounded-xl border border-coral/40 bg-surface p-4">
+            <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-espresso">What these classes do:</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-sm text-espresso/90">
+              <li><code class="font-mono font-semibold text-rust">hero-banner</code>: Pulls <code class="font-mono text-xs">url("images/hero-bg.jpg")</code> from your external <code class="font-mono text-xs">styles.css</code> file.</li>
+              <li><code class="font-mono font-semibold text-rust">absolute inset-0 bg-[#4f2c1d]/75</code>: Adds a 75%-opaque deep espresso tint so the golden amber headline (<code class="font-mono text-xs">#f5c163</code>) and alabaster text (<code class="font-mono text-xs">#E7DED0</code>) stand out clearly.</li>
+              <li><code class="font-mono font-semibold text-rust">bg-[#fd5000] hover:bg-[#AD3E15]</code>: Transitions the primary CTA button from bright orange into deep terracotta rust on hover.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STEP 5 -->
+        <article id="step-5" class="scroll-mt-24 rounded-2xl border border-espresso/15 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-md bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rust">Step 5 of 9</span>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-espresso/20 bg-surface px-3 py-1.5 text-xs font-semibold text-espresso hover:border-coral">
+              <input type="checkbox" data-step-sync="step-5" class="h-4 w-4 rounded accent-brand" />
+              Mark Step Complete
+            </label>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold text-espresso">Create the Three-Column Feature &amp; Contact Grid</h2>
+          <p class="mb-5 leading-relaxed text-espresso/90">
+            Below the hero, create a <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">&lt;section&gt;</code> containing two feature columns pointing to your local <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">images/feature-1.jpg</code> and <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">images/feature-2.jpg</code> assets, paired with a contact form in the third column.
+          </p>
+
+          <div class="mb-5 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">index.html — Three-Column Grid</span>
+              <button type="button" data-copy-target="code-step-5" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy Code
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-step-5">  &lt;section id="features" class="mx-auto max-w-6xl px-6 py-16"&gt;
+    &lt;div class="grid grid-cols-1 gap-10 md:grid-cols-3"&gt;
+      
+      &lt;!-- Column 1 --&gt;
+      &lt;div&gt;
+        &lt;h3 class="mb-4 text-xl font-bold uppercase tracking-wide text-[#4f2c1d]"&gt;Lorem ipsum&lt;/h3&gt;
+        &lt;img
+          src="images/feature-1.jpg"
+          alt="First local feature preview"
+          class="mb-4 h-48 w-full rounded-lg border border-[#4f2c1d]/15 object-cover shadow-md"
+        /&gt;
+        &lt;p class="text-sm leading-relaxed text-[#4f2c1d]/85"&gt;
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Column 2 --&gt;
+      &lt;div&gt;
+        &lt;h3 class="mb-4 text-xl font-bold uppercase tracking-wide text-[#4f2c1d]"&gt;Lorem ipsum&lt;/h3&gt;
+        &lt;img
+          src="images/feature-2.jpg"
+          alt="Second local feature preview"
+          class="mb-4 h-48 w-full rounded-lg border border-[#4f2c1d]/15 object-cover shadow-md"
+        /&gt;
+        &lt;p class="text-sm leading-relaxed text-[#4f2c1d]/85"&gt;
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Column 3: Contact Form --&gt;
+      &lt;div id="contact"&gt;
+        &lt;h3 class="mb-4 text-xl font-bold uppercase tracking-wide text-[#4f2c1d]"&gt;Get in Touch!&lt;/h3&gt;
+        &lt;form class="space-y-4"&gt;
+          &lt;input
+            type="text"
+            placeholder="Name"
+            class="w-full rounded border border-[#4f2c1d]/25 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+          /&gt;
+          &lt;input
+            type="email"
+            placeholder="Email Address"
+            class="w-full rounded border border-[#4f2c1d]/25 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+          /&gt;
+          &lt;textarea
+            rows="4"
+            placeholder="Your Message"
+            class="w-full rounded border border-[#4f2c1d]/25 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+          &gt;&lt;/textarea&gt;
+          &lt;button
+            type="submit"
+            class="w-full rounded border border-[#AD3E15] bg-[#AD3E15] py-2.5 font-semibold text-white transition-colors hover:border-[#4f2c1d] hover:bg-[#4f2c1d]"
+          &gt;
+            Send
+          &lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/section&gt;</code></pre>
+          </div>
+
+          <div class="rounded-xl border border-coral/40 bg-surface p-4">
+            <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-espresso">What these classes do:</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-sm text-espresso/90">
+              <li><code class="font-mono font-semibold text-rust">src="images/feature-1.jpg"</code>: Loads your local image assets directly from the <code class="font-mono text-xs">images/</code> folder.</li>
+              <li><code class="font-mono font-semibold text-rust">focus:border-[#fd5000]</code>: Highlights form inputs with our brand orange outline when active.</li>
+              <li><code class="font-mono font-semibold text-rust">bg-[#AD3E15] hover:bg-[#4f2c1d]</code>: Styles the submit button in terracotta rust and shifts to deep espresso on hover.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STEP 6 -->
+        <article id="step-6" class="scroll-mt-24 rounded-2xl border border-espresso/15 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-md bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rust">Step 6 of 9</span>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-espresso/20 bg-surface px-3 py-1.5 text-xs font-semibold text-espresso hover:border-coral">
+              <input type="checkbox" data-step-sync="step-6" class="h-4 w-4 rounded accent-brand" />
+              Mark Step Complete
+            </label>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold text-espresso">Add the Four-Column Team Section</h2>
+          <p class="mb-5 leading-relaxed text-espresso/90">
+            Next, add a warm golden amber band (<code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">bg-[#f5c163]/35</code>) showcasing four team members with circular portraits loaded from <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">images/team-1.jpg</code> through <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">images/team-4.jpg</code>.
+          </p>
+
+          <div class="mb-5 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">index.html — Team Grid</span>
+              <button type="button" data-copy-target="code-step-6" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy Code
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-step-6">  &lt;section id="about" class="border-y border-[#4f2c1d]/10 bg-[#f5c163]/35 py-16"&gt;
+    &lt;div class="mx-auto max-w-6xl px-6"&gt;
+      &lt;div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4"&gt;
+        
+        &lt;div class="text-center"&gt;
+          &lt;img
+            src="images/team-1.jpg"
+            alt="Jane Doe"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          /&gt;
+          &lt;h4 class="text-lg font-bold text-[#4f2c1d]"&gt;Jane Doe&lt;/h4&gt;
+          &lt;p class="text-sm italic text-[#AD3E15]"&gt;Lead Designer&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class="text-center"&gt;
+          &lt;img
+            src="images/team-2.jpg"
+            alt="John Doe"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          /&gt;
+          &lt;h4 class="text-lg font-bold text-[#4f2c1d]"&gt;John Doe&lt;/h4&gt;
+          &lt;p class="text-sm italic text-[#AD3E15]"&gt;Frontend Architect&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class="text-center"&gt;
+          &lt;img
+            src="images/team-3.jpg"
+            alt="Sarah Smith"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          /&gt;
+          &lt;h4 class="text-lg font-bold text-[#4f2c1d]"&gt;Sarah Smith&lt;/h4&gt;
+          &lt;p class="text-sm italic text-[#AD3E15]"&gt;Product Strategist&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class="text-center"&gt;
+          &lt;img
+            src="images/team-4.jpg"
+            alt="Mike Johnson"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          /&gt;
+          &lt;h4 class="text-lg font-bold text-[#4f2c1d]"&gt;Mike Johnson&lt;/h4&gt;
+          &lt;p class="text-sm italic text-[#AD3E15]"&gt;Full-Stack Developer&lt;/p&gt;
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;</code></pre>
+          </div>
+
+          <div class="rounded-xl border border-coral/40 bg-surface p-4">
+            <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-espresso">What these classes do:</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-sm text-espresso/90">
+              <li><code class="font-mono font-semibold text-rust">grid-cols-1 sm:grid-cols-2 md:grid-cols-4</code>: Adapts across three breakpoints: 1 column on phones, 2 columns on small tablets (<code class="font-mono text-xs">640px+</code>), and 4 columns on desktop (<code class="font-mono text-xs">768px+</code>).</li>
+              <li><code class="font-mono font-semibold text-rust">border-4 border-[#F58245] rounded-full</code>: Frames each circular portrait with a warm coral ring.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STEP 7 -->
+        <article id="step-7" class="scroll-mt-24 rounded-2xl border border-espresso/15 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-md bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rust">Step 7 of 9</span>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-espresso/20 bg-surface px-3 py-1.5 text-xs font-semibold text-espresso hover:border-coral">
+              <input type="checkbox" data-step-sync="step-7" class="h-4 w-4 rounded accent-brand" />
+              Mark Step Complete
+            </label>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold text-espresso">Build the Two-Column Footer</h2>
+          <p class="mb-5 leading-relaxed text-espresso/90">
+            Create an asymmetrical 12-column footer grid in deep espresso (<code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">bg-[#4f2c1d]</code>) where the left column spans 8 tracks and the contact column spans 4 tracks, matching Bootstrap's <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">col-md-8</code> and <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">col-md-4</code> split.
+          </p>
+
+          <div class="mb-5 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">index.html — Two-Column Footer</span>
+              <button type="button" data-copy-target="code-step-7" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy Code
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-step-7">  &lt;footer class="bg-[#4f2c1d] pt-12 pb-6 text-[#E7DED0]"&gt;
+    &lt;div class="mx-auto max-w-6xl px-6"&gt;
+      &lt;div class="grid grid-cols-1 gap-8 md:grid-cols-12"&gt;
+        &lt;!-- Left Column (8 of 12 columns) --&gt;
+        &lt;div class="md:col-span-8"&gt;
+          &lt;h6 class="mb-3 text-sm font-bold uppercase tracking-wider text-[#f5c163]"&gt;Additional Information&lt;/h6&gt;
+          &lt;p class="mb-3 text-sm leading-relaxed"&gt;
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+          &lt;/p&gt;
+          &lt;p class="text-sm leading-relaxed"&gt;
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Right Column (4 of 12 columns) --&gt;
+        &lt;div class="md:col-span-4"&gt;
+          &lt;h6 class="mb-3 text-sm font-bold uppercase tracking-wider text-[#f5c163]"&gt;Contact&lt;/h6&gt;
+          &lt;p class="text-sm leading-relaxed"&gt;
+            1640 Riverside Drive, Hill Valley, California&lt;br /&gt;
+            info@mywebsite.com&lt;br /&gt;
+            + 01 234 567 88&lt;br /&gt;
+            + 01 234 567 89
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class="mt-10 border-t border-[#F58245]/30 pt-6 text-center text-xs text-[#E7DED0]/70"&gt;
+        &amp;copy; 2026 Copyright: MyWebsite.com
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;</code></pre>
+          </div>
+
+          <div class="rounded-xl border border-coral/40 bg-surface p-4">
+            <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-espresso">What these classes do:</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-sm text-espresso/90">
+              <li><code class="font-mono font-semibold text-rust">md:grid-cols-12</code> paired with <code class="font-mono font-semibold text-rust">md:col-span-8</code> and <code class="font-mono font-semibold text-rust">md:col-span-4</code>: Recreates Bootstrap's classic 2:1 ratio on desktop while stacking cleanly on mobile.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STEP 8 -->
+        <article id="step-8" class="scroll-mt-24 rounded-2xl border border-espresso/15 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-md bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rust">Step 8 of 9</span>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-espresso/20 bg-surface px-3 py-1.5 text-xs font-semibold text-espresso hover:border-coral">
+              <input type="checkbox" data-step-sync="step-8" class="h-4 w-4 rounded accent-brand" />
+              Mark Step Complete
+            </label>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold text-espresso">Add the Bonus Newsletter Modal &amp; Vanilla JavaScript</h2>
+          <p class="mb-5 leading-relaxed text-espresso/90">
+            Because Tailwind CSS does not include JavaScript plugins, we use the browser's built-in HTML <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">&lt;dialog&gt;</code> element (styled via <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">dialog::backdrop</code> in <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">styles.css</code>) with your local <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">images/newsletter.jpg</code> graphic and ~15 lines of vanilla JavaScript right before <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">&lt;/body&gt;</code>.
+          </p>
+
+          <div class="mb-5 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">index.html — Modal &amp; Script</span>
+              <button type="button" data-copy-target="code-step-8" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy Code
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-step-8">  &lt;!-- Native HTML &lt;dialog&gt; Modal --&gt;
+  &lt;dialog
+    id="demo-modal"
+    class="m-auto w-full max-w-md rounded-xl border-2 border-[#F58245] bg-[#E7DED0] p-0 shadow-2xl"
+  &gt;
+    &lt;div class="p-6 text-center"&gt;
+      &lt;div class="flex justify-end"&gt;
+        &lt;button
+          id="close-modal"
+          type="button"
+          aria-label="Close modal"
+          class="text-2xl leading-none text-[#4f2c1d]/70 hover:text-[#fd5000]"
+        &gt;
+          &amp;times;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;img
+        src="images/newsletter.jpg"
+        alt="Newsletter"
+        class="mx-auto mb-4 h-16 w-16 rounded-full border-2 border-[#fd5000] object-cover"
+      /&gt;
+      &lt;h3 class="mb-2 text-2xl font-bold text-[#4f2c1d]"&gt;Subscribe to our newsletter&lt;/h3&gt;
+      &lt;p class="mb-6 text-sm text-[#4f2c1d]/85"&gt;
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu.
+      &lt;/p&gt;
+      &lt;form method="dialog" class="flex flex-col gap-2 sm:flex-row"&gt;
+        &lt;input
+          type="email"
+          placeholder="Enter email"
+          required
+          class="flex-1 rounded border border-[#4f2c1d]/30 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+        /&gt;
+        &lt;button
+          type="submit"
+          class="rounded bg-[#fd5000] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#AD3E15]"
+        &gt;
+          Subscribe
+        &lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/dialog&gt;
+
+  &lt;script&gt;
+    // 1. Toggle Mobile Navigation Menu
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    navToggle.addEventListener('click', () =&gt; {
+      const isHidden = navMenu.classList.toggle('hidden');
+      navToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // 2. Open Newsletter Modal After 2 Seconds
+    const modal = document.getElementById('demo-modal');
+    const closeModal = document.getElementById('close-modal');
+
+    setTimeout(() =&gt; {
+      modal.showModal();
+    }, 2000);
+
+    // Close via 'X' button or clicking outside the dialog box
+    closeModal.addEventListener('click', () =&gt; modal.close());
+    modal.addEventListener('click', (e) =&gt; {
+      if (e.target === modal) modal.close();
+    });
+  &lt;/script&gt;</code></pre>
+          </div>
+
+          <div class="rounded-xl border border-coral/40 bg-surface p-4">
+            <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-espresso">Why &lt;dialog&gt; works so well here:</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-sm text-espresso/90">
+              <li><code class="font-mono font-semibold text-rust">modal.showModal()</code> activates the <code class="font-mono text-xs">dialog::backdrop</code> rule in <code class="font-mono text-xs">styles.css</code>, traps keyboard focus inside the modal for accessibility, and allows users to press the <code class="font-mono text-xs">Esc</code> key to close it without extra JavaScript.</li>
+              <li><code class="font-mono font-semibold text-rust">form method="dialog"</code> closes the modal natively when the <strong>Subscribe</strong> button is clicked.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STEP 9 -->
+        <article id="step-9" class="scroll-mt-24 rounded-2xl border border-espresso/15 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-md bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rust">Step 9 of 9</span>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-espresso/20 bg-surface px-3 py-1.5 text-xs font-semibold text-espresso hover:border-coral">
+              <input type="checkbox" data-step-sync="step-9" class="h-4 w-4 rounded accent-brand" />
+              Mark Step Complete
+            </label>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold text-espresso">Deploy Your Project Folder</h2>
+          <p class="mb-6 leading-relaxed text-espresso/90">
+            Because your site uses relative paths (<code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">styles.css</code> and <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-espresso">images/...</code>), make sure you upload the entire folder structure together so the browser can resolve your stylesheet and local images. Choose either option below:
+          </p>
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- Option A -->
+            <div class="rounded-xl border border-espresso/15 bg-surface p-5">
+              <div class="mb-2 flex items-center gap-2">
+                <span class="rounded bg-brand px-2 py-0.5 text-xs font-bold text-white">Option A</span>
+                <h3 class="text-base font-bold text-espresso">Direct Web Server Upload</h3>
+              </div>
+              <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-espresso/90">
+                <li>Connect to your course or personal web host using SFTP or your hosting File Manager.</li>
+                <li>Create a target folder (for example, <code class="font-mono text-xs">/tutorials/tailwind-landing/</code>).</li>
+                <li>Upload <code class="font-mono text-xs">index.html</code>, <code class="font-mono text-xs">styles.css</code>, and the entire <code class="font-mono text-xs">images/</code> folder together.</li>
+                <li>Visit the URL in your browser and open DevTools Network tab to confirm all local images return <code class="font-mono text-xs">200 OK</code>.</li>
+              </ol>
+            </div>
+
+            <!-- Option B -->
+            <div class="rounded-xl border border-espresso/15 bg-surface p-5">
+              <div class="mb-2 flex items-center gap-2">
+                <span class="rounded bg-espresso px-2 py-0.5 text-xs font-bold text-amber">Option B</span>
+                <h3 class="text-base font-bold text-espresso">GitHub Pages (Free Hosting)</h3>
+              </div>
+              <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-espresso/90">
+                <li>Create a new public GitHub repository (such as <code class="font-mono text-xs">tailwind-landing-page</code>).</li>
+                <li>Upload <code class="font-mono text-xs">index.html</code>, <code class="font-mono text-xs">styles.css</code>, and the <code class="font-mono text-xs">images/</code> folder to the repository root.</li>
+                <li>Open <strong>Settings &gt; Pages</strong>, set <strong>Source</strong> to <strong>Deploy from a branch</strong>, choose <code class="font-mono text-xs">main</code> and <code class="font-mono text-xs">/ (root)</code>, and click <strong>Save</strong>.</li>
+                <li>Your live site will publish at <code class="font-mono text-xs">https://&lt;username&gt;.github.io/&lt;repo&gt;/</code> within a minute.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- BONUS: COMPLETE SOURCE FILES (index.html + styles.css) -->
+        <section id="complete-code" class="scroll-mt-24 rounded-2xl border-2 border-brand bg-white p-6 shadow-md sm:p-8">
+          <div class="mb-6 flex flex-col justify-between gap-4 border-b border-espresso/15 pb-5 sm:flex-row sm:items-center">
+            <div>
+              <span class="mb-1 inline-block rounded-md bg-brand px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
+                Complete Solution Files
+              </span>
+              <h2 class="text-2xl font-bold text-espresso">Download &amp; Copy Both Project Files</h2>
+              <p class="mt-1 text-sm text-espresso/80">
+                Download both <code class="font-mono font-semibold text-rust">index.html</code> and <code class="font-mono font-semibold text-rust">styles.css</code> into the same folder alongside your <code class="font-mono font-semibold text-rust">images/</code> directory.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                data-open-preview
+                class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-rust"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                Live Preview
+              </button>
+              <button
+                type="button"
+                id="main-download-html-btn"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-espresso px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rust"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download index.html
+              </button>
+              <button
+                type="button"
+                id="main-download-css-btn"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-espresso bg-amber/40 px-4 py-2.5 text-sm font-semibold text-espresso transition-colors hover:bg-amber"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download styles.css
+              </button>
+            </div>
+          </div>
+
+          <!-- File 1: styles.css -->
+          <div class="mb-6 overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">styles.css — Complete External Stylesheet</span>
+              <button type="button" data-copy-target="code-full-css" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy styles.css
+              </button>
+            </div>
+            <pre class="max-h-[300px] overflow-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-full-css"></code></pre>
+          </div>
+
+          <!-- File 2: index.html -->
+          <div class="overflow-hidden rounded-xl border border-espresso bg-[#2b1810] shadow-md">
+            <div class="flex items-center justify-between border-b border-espresso bg-[#1f110b] px-4 py-2.5">
+              <span class="font-mono text-xs text-amber">index.html — Complete Landing Page Markup</span>
+              <button type="button" data-copy-target="code-full-solution" class="copy-btn inline-flex items-center gap-1.5 rounded-md bg-espresso px-3 py-1 text-xs font-medium text-surface transition-colors hover:bg-brand hover:text-white">
+                Copy index.html
+              </button>
+            </div>
+            <pre class="max-h-[480px] overflow-auto p-4 font-mono text-xs leading-relaxed text-surface sm:text-sm"><code id="code-full-solution"></code></pre>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 5. Matching Two-Column Footer -->
+  <footer class="bg-espresso pt-12 pb-6 text-surface">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <!-- Left Column (8 cols) -->
+        <div class="md:col-span-8">
+          <h6 class="mb-3 text-sm font-bold uppercase tracking-wider text-amber">About This Tailwind CSS Lab</h6>
+          <p class="mb-3 max-w-2xl text-sm leading-relaxed">
+            This step-by-step web development tutorial adapts a multi-section landing page into utility-first Tailwind CSS v4 with a custom terracotta and espresso palette, an external <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-amber">styles.css</code> file, and local <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-amber">images/</code> asset organization.
+          </p>
+          <p class="text-sm leading-relaxed text-surface/80">
+            Tip: Click <strong>Live Preview</strong> to test how the finished landing page responds across Desktop and Mobile (<code class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-white">390px</code>) viewports and inspect the 2-second <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-white">&lt;dialog&gt;</code> popup modal.
+          </p>
+        </div>
+
+        <!-- Right Column (4 cols) -->
+        <div class="md:col-span-4">
+          <h6 class="mb-3 text-sm font-bold uppercase tracking-wider text-amber">Quick Jump &amp; Resources</h6>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#step-1" class="transition-colors hover:text-coral">Step 1: HTML &amp; External styles.css</a></li>
+            <li><a href="#step-2" class="transition-colors hover:text-coral">Step 2: Local images/ Folder</a></li>
+            <li><a href="#step-5" class="transition-colors hover:text-coral">Step 5: Responsive CSS Grid</a></li>
+            <li><a href="#step-8" class="transition-colors hover:text-coral">Step 8: Native &lt;dialog&gt; Modal</a></li>
+            <li><a href="#complete-code" class="font-semibold text-amber hover:underline">Download index.html &amp; styles.css</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-coral/30 pt-6 text-center text-xs text-surface/65">
+        &copy; 2026 Tailwind CSS Landing Page Tutorial • Built with Tailwind CSS v4
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. Interactive Live Preview Modal (Renders Finished Landing Page in an iframe) -->
+  <dialog
+    id="preview-modal"
+    class="m-auto h-[90vh] w-[95vw] max-w-6xl rounded-2xl border-2 border-coral bg-[#2b1810] p-0 shadow-2xl backdrop:bg-espresso/80"
+  >
+    <div class="flex h-full flex-col">
+      <!-- Preview Modal Top Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-espresso bg-[#1f110b] px-4 py-3 text-white">
+        <div class="flex items-center gap-3">
+          <span class="inline-block h-3 w-3 rounded-full bg-brand"></span>
+          <span class="text-sm font-bold">Live Preview: Finished Landing Page</span>
+          <span class="hidden rounded bg-espresso px-2 py-0.5 font-mono text-xs text-amber sm:inline-block">index.html + styles.css</span>
+        </div>
+
+        <!-- Viewport Switcher Buttons -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-viewport="100%"
+            class="viewport-btn rounded-md bg-brand px-3 py-1 text-xs font-semibold text-white transition-colors"
+          >
+            Desktop
+          </button>
+          <button
+            type="button"
+            data-viewport="390px"
+            class="viewport-btn rounded-md bg-espresso px-3 py-1 text-xs font-semibold text-surface transition-colors hover:bg-rust"
+          >
+            Mobile (390px)
+          </button>
+          <button
+            type="button"
+            id="reload-preview-btn"
+            title="Reload preview to replay 2-second popup modal"
+            class="rounded-md bg-espresso px-3 py-1 text-xs font-semibold text-amber transition-colors hover:bg-rust hover:text-white"
+          >
+            Replay Popup
+          </button>
+          <button
+            type="button"
+            id="close-preview-btn"
+            aria-label="Close live preview"
+            class="ml-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-espresso text-lg font-bold text-surface transition-colors hover:bg-rust hover:text-white"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview Iframe Container -->
+      <div class="flex flex-1 items-center justify-center overflow-hidden bg-espresso/60 p-2 sm:p-4">
+        <iframe
+          id="preview-iframe"
+          title="Finished Tailwind CSS Landing Page Preview"
+          class="h-full w-full rounded-lg bg-white shadow-2xl transition-all duration-300"
+        ></iframe>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification for Copy / Download Feedback -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed right-5 bottom-5 z-50 translate-y-4 rounded-xl border border-amber/40 bg-espresso px-4 py-3 text-sm font-medium text-white opacity-0 shadow-xl transition-all duration-200"
+  >
+    Copied to clipboard!
+  </div>
+
+  <script>
+    // 1. Complete External Stylesheet (styles.css)
+    const FINISHED_STYLES_CSS = `/* Custom Color Palette Tokens */
+:root {
+  --color-brand: #fd5000;
+  --color-espresso: #4f2c1d;
+  --color-amber: #f5c163;
+  --color-coral: #F58245;
+  --color-rust: #AD3E15;
+  --color-surface: #E7DED0;
+}
+
+/* Base Page Defaults */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-espresso);
+}
+
+/* Custom Hero Background Image Rule */
+.hero-banner {
+  background-image: url("images/hero-bg.jpg");
+  background-color: var(--color-espresso);
+}
+
+/* Custom Dialog Backdrop */
+dialog::backdrop {
+  background-color: rgba(79, 44, 29, 0.72);
+}`;
+
+    // 2. Complete Finished Landing Page Markup (index.html)
+    const FINISHED_LANDING_PAGE_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind CSS Landing Page</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="m-0 p-0 bg-[#E7DED0] text-[#4f2c1d] antialiased">
+
+  <!-- 1. Responsive Navigation Bar -->
+  <nav class="bg-[#fd5000] text-white shadow-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-6 py-4">
+      <a href="#" class="text-xl font-bold tracking-wide">Logo</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="nav-toggle"
+        type="button"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+        class="inline-flex items-center justify-center rounded-md p-2 text-white hover:bg-[#4f2c1d]/20 focus:outline-none md:hidden"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Navigation Links -->
+      <div id="nav-menu" class="hidden w-full md:flex md:w-auto md:items-center">
+        <ul class="mt-4 flex flex-col space-y-2 md:mt-0 md:flex-row md:space-y-0 md:space-x-6">
+          <li><a href="#" class="block py-1 font-medium transition-colors hover:text-[#f5c163]">Home</a></li>
+          <li><a href="#about" class="block py-1 font-medium transition-colors hover:text-[#f5c163]">About</a></li>
+          <li><a href="#contact" class="block py-1 font-medium transition-colors hover:text-[#f5c163]">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Full-Viewport Hero Header with Dark Overlay -->
+  <header
+    class="hero-banner relative flex min-h-[calc(100vh-60px)] items-center justify-center bg-cover bg-center bg-no-repeat px-4 text-center"
+  >
+    <!-- Semi-Transparent Espresso Overlay -->
+    <div class="absolute inset-0 bg-[#4f2c1d]/75"></div>
+
+    <!-- Hero Title, Text, and CTA Button -->
+    <div class="relative z-10 max-w-2xl">
+      <h1 class="mb-4 text-4xl font-bold text-[#f5c163] md:text-5xl">
+        Welcome to the Landing Page!
+      </h1>
+      <p class="mb-8 text-lg leading-relaxed text-[#E7DED0] md:text-xl">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+      </p>
+      <a
+        href="#features"
+        class="inline-block rounded border border-[#fd5000] bg-[#fd5000] px-6 py-3 font-semibold text-white transition-colors hover:border-[#f5c163] hover:bg-[#AD3E15]"
+      >
+        Tell Me More!
+      </a>
+    </div>
+  </header>
+
+  <!-- 3. Three-Column Feature & Contact Section -->
+  <section id="features" class="mx-auto max-w-6xl px-6 py-16">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+      
+      <!-- Column 1 -->
+      <div>
+        <h3 class="mb-4 text-xl font-bold uppercase tracking-wide text-[#4f2c1d]">Lorem ipsum</h3>
+        <img
+          src="images/feature-1.jpg"
+          alt="First local feature preview"
+          class="mb-4 h-48 w-full rounded-lg border border-[#4f2c1d]/15 object-cover shadow-md"
+        />
+        <p class="text-sm leading-relaxed text-[#4f2c1d]/85">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+        </p>
+      </div>
+
+      <!-- Column 2 -->
+      <div>
+        <h3 class="mb-4 text-xl font-bold uppercase tracking-wide text-[#4f2c1d]">Lorem ipsum</h3>
+        <img
+          src="images/feature-2.jpg"
+          alt="Second local feature preview"
+          class="mb-4 h-48 w-full rounded-lg border border-[#4f2c1d]/15 object-cover shadow-md"
+        />
+        <p class="text-sm leading-relaxed text-[#4f2c1d]/85">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+        </p>
+      </div>
+
+      <!-- Column 3: Contact Form -->
+      <div id="contact">
+        <h3 class="mb-4 text-xl font-bold uppercase tracking-wide text-[#4f2c1d]">Get in Touch!</h3>
+        <form class="space-y-4">
+          <input
+            type="text"
+            placeholder="Name"
+            class="w-full rounded border border-[#4f2c1d]/25 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+          />
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full rounded border border-[#4f2c1d]/25 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+          />
+          <textarea
+            rows="4"
+            placeholder="Your Message"
+            class="w-full rounded border border-[#4f2c1d]/25 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+          ></textarea>
+          <button
+            type="submit"
+            class="w-full rounded border border-[#AD3E15] bg-[#AD3E15] py-2.5 font-semibold text-white transition-colors hover:border-[#4f2c1d] hover:bg-[#4f2c1d]"
+          >
+            Send
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. Four-Column Team Section -->
+  <section id="about" class="border-y border-[#4f2c1d]/10 bg-[#f5c163]/35 py-16">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
+        
+        <div class="text-center">
+          <img
+            src="images/team-1.jpg"
+            alt="Jane Doe"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          />
+          <h4 class="text-lg font-bold text-[#4f2c1d]">Jane Doe</h4>
+          <p class="text-sm italic text-[#AD3E15]">Lead Designer</p>
+        </div>
+
+        <div class="text-center">
+          <img
+            src="images/team-2.jpg"
+            alt="John Doe"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          />
+          <h4 class="text-lg font-bold text-[#4f2c1d]">John Doe</h4>
+          <p class="text-sm italic text-[#AD3E15]">Frontend Architect</p>
+        </div>
+
+        <div class="text-center">
+          <img
+            src="images/team-3.jpg"
+            alt="Sarah Smith"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          />
+          <h4 class="text-lg font-bold text-[#4f2c1d]">Sarah Smith</h4>
+          <p class="text-sm italic text-[#AD3E15]">Product Strategist</p>
+        </div>
+
+        <div class="text-center">
+          <img
+            src="images/team-4.jpg"
+            alt="Mike Johnson"
+            class="mx-auto mb-4 h-36 w-36 rounded-full border-4 border-[#F58245] object-cover shadow-md"
+          />
+          <h4 class="text-lg font-bold text-[#4f2c1d]">Mike Johnson</h4>
+          <p class="text-sm italic text-[#AD3E15]">Full-Stack Developer</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Two-Column Footer -->
+  <footer class="bg-[#4f2c1d] pt-12 pb-6 text-[#E7DED0]">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <!-- Left Column (8 of 12 columns) -->
+        <div class="md:col-span-8">
+          <h6 class="mb-3 text-sm font-bold uppercase tracking-wider text-[#f5c163]">Additional Information</h6>
+          <p class="mb-3 text-sm leading-relaxed">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+          </p>
+          <p class="text-sm leading-relaxed">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu. Sed aliquet dolor id sapien rutrum, id vulputate quam iaculis.
+          </p>
+        </div>
+
+        <!-- Right Column (4 of 12 columns) -->
+        <div class="md:col-span-4">
+          <h6 class="mb-3 text-sm font-bold uppercase tracking-wider text-[#f5c163]">Contact</h6>
+          <p class="text-sm leading-relaxed">
+            1640 Riverside Drive, Hill Valley, California<br />
+            info@mywebsite.com<br />
+            + 01 234 567 88<br />
+            + 01 234 567 89
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-[#F58245]/30 pt-6 text-center text-xs text-[#E7DED0]/70">
+        &copy; 2026 Copyright: MyWebsite.com
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. Native HTML <dialog> Modal -->
+  <dialog
+    id="demo-modal"
+    class="m-auto w-full max-w-md rounded-xl border-2 border-[#F58245] bg-[#E7DED0] p-0 shadow-2xl"
+  >
+    <div class="p-6 text-center">
+      <div class="flex justify-end">
+        <button
+          id="close-modal"
+          type="button"
+          aria-label="Close modal"
+          class="text-2xl leading-none text-[#4f2c1d]/70 hover:text-[#fd5000]"
+        >
+          &times;
+        </button>
+      </div>
+      <img
+        src="images/newsletter.jpg"
+        alt="Newsletter"
+        class="mx-auto mb-4 h-16 w-16 rounded-full border-2 border-[#fd5000] object-cover"
+      />
+      <h3 class="mb-2 text-2xl font-bold text-[#4f2c1d]">Subscribe to our newsletter</h3>
+      <p class="mb-6 text-sm text-[#4f2c1d]/85">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque interdum quam odio, quis placerat ante luctus eu.
+      </p>
+      <form method="dialog" class="flex flex-col gap-2 sm:flex-row">
+        <input
+          type="email"
+          placeholder="Enter email"
+          required
+          class="flex-1 rounded border border-[#4f2c1d]/30 bg-white px-3 py-2 text-sm text-[#4f2c1d] focus:border-[#fd5000] focus:outline-none"
+        />
+        <button
+          type="submit"
+          class="rounded bg-[#fd5000] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#AD3E15]"
+        >
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    // 1. Toggle Mobile Navigation Menu
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    navToggle.addEventListener('click', () => {
+      const isHidden = navMenu.classList.toggle('hidden');
+      navToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // 2. Open Newsletter Modal After 2 Seconds
+    const modal = document.getElementById('demo-modal');
+    const closeModal = document.getElementById('close-modal');
+
+    setTimeout(() => {
+      modal.showModal();
+    }, 2000);
+
+    // Close via 'X' button or clicking outside the dialog box
+    closeModal.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+  <\/script>
+</body>
+</html>`;
+
+    // Helper: Build self-contained Live Preview document by inlining styles.css and SVG illustrations for local images/ paths
+    function buildPreviewDocument() {
+      const svgUri = (svgContent) =>
+        `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svgContent.trim())}`;
+
+      const mockImages = {
+        "images/hero-bg.jpg": svgUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4f2c1d"/>
+                <stop offset="55%" stop-color="#AD3E15"/>
+                <stop offset="100%" stop-color="#fd5000"/>
+              </linearGradient>
+            </defs>
+            <rect width="1200" height="700" fill="url(#sky)"/>
+            <circle cx="920" cy="190" r="130" fill="#f5c163" opacity="0.55"/>
+            <path d="M0 500 L280 310 L560 460 L860 260 L1200 470 L1200 700 L0 700 Z" fill="#4f2c1d" opacity="0.65"/>
+            <path d="M0 560 L380 410 L740 530 L1200 390 L1200 700 L0 700 Z" fill="#2b1810" opacity="0.8"/>
+          </svg>
+        `),
+        "images/feature-1.jpg": svgUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+            <rect width="600" height="400" fill="#4f2c1d"/>
+            <rect x="40" y="40" width="520" height="320" rx="16" fill="#E7DED0"/>
+            <rect x="70" y="80" width="210" height="24" rx="6" fill="#fd5000"/>
+            <rect x="70" y="124" width="450" height="14" rx="4" fill="#4f2c1d" opacity="0.35"/>
+            <rect x="70" y="150" width="380" height="14" rx="4" fill="#4f2c1d" opacity="0.25"/>
+            <rect x="70" y="200" width="140" height="110" rx="10" fill="#f5c163"/>
+            <rect x="230" y="200" width="140" height="110" rx="10" fill="#F58245"/>
+            <rect x="390" y="200" width="130" height="110" rx="10" fill="#AD3E15"/>
+            <text x="300" y="345" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4f2c1d">images/feature-1.jpg</text>
+          </svg>
+        `),
+        "images/feature-2.jpg": svgUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+            <rect width="600" height="400" fill="#AD3E15"/>
+            <circle cx="150" cy="140" r="85" fill="#f5c163" opacity="0.85"/>
+            <circle cx="440" cy="250" r="110" fill="#fd5000" opacity="0.85"/>
+            <rect x="110" y="95" width="380" height="210" rx="14" fill="#E7DED0"/>
+            <polyline points="150,250 235,185 315,220 430,135" fill="none" stroke="#fd5000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="430" cy="135" r="12" fill="#4f2c1d"/>
+            <text x="300" y="285" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4f2c1d">images/feature-2.jpg</text>
+          </svg>
+        `),
+        "images/team-1.jpg": svgUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+            <rect width="300" height="300" fill="#f5c163"/>
+            <circle cx="150" cy="112" r="52" fill="#4f2c1d"/>
+            <path d="M58 290 C68 205, 232 205, 242 290 Z" fill="#fd5000"/>
+          </svg>
+        `),
+        "images/team-2.jpg": svgUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+            <rect width="300" height="300" fill="#F58245"/>
+            <circle cx="150" cy="112" r="52" fill="#4f2c1d"/>
+            <path d="M58 290 C68 205, 232 205, 242 290 Z" fill="#AD3E15"/>
+          </svg>
+        `),
+        "images/team-3.jpg": svgUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+            <rect width="300" height="300" fill="#E7DED0"/>
+            <circle cx="150" cy="112" r="52" fill="#AD3E15"/>
+            <path d="M58 290 C68 205, 232 205, 242 290 Z" fill="#4f2c1d"/>
+          </svg>
+        `),
+        "images/team-4.jpg": svgUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+            <rect width="300" height="300" fill="#AD3E15"/>
+            <circle cx="150" cy="112" r="52" fill="#f5c163"/>
+            <path d="M58 290 C68 205, 232 205, 242 290 Z" fill="#4f2c1d"/>
+          </svg>
+        `),
+        "images/newsletter.jpg": svgUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <rect width="200" height="200" fill="#fd5000"/>
+            <rect x="34" y="54" width="132" height="92" rx="10" fill="#E7DED0"/>
+            <polyline points="38,58 100,108 162,58" fill="none" stroke="#4f2c1d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `)
+      };
+
+      let inlinedCss = FINISHED_STYLES_CSS.replace(
+        'url("images/hero-bg.jpg")',
+        `url("${mockImages["images/hero-bg.jpg"]}")`
+      );
+
+      let previewHtml = FINISHED_LANDING_PAGE_HTML.replace(
+        '<link rel="stylesheet" href="styles.css" />',
+        `<style>\n${inlinedCss}\n</style>`
+      );
+
+      Object.entries(mockImages).forEach(([localPath, dataUri]) => {
+        previewHtml = previewHtml.split(`src="${localPath}"`).join(`src="${dataUri}"`);
+      });
+
+      return previewHtml;
+    }
+
+    // Populate the Full Solution Code Blocks safely using textContent
+    const fullCssEl = document.getElementById('code-full-css');
+    if (fullCssEl) {
+      fullCssEl.textContent = FINISHED_STYLES_CSS;
+    }
+
+    const fullCodeEl = document.getElementById('code-full-solution');
+    if (fullCodeEl) {
+      fullCodeEl.textContent = FINISHED_LANDING_PAGE_HTML;
+    }
+
+    // Mobile Navbar Toggle for Tutorial Site
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    navToggle.addEventListener('click', () => {
+      const isHidden = navMenu.classList.toggle('hidden');
+      navToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Close mobile menu when a nav link is clicked
+    navMenu.querySelectorAll('a, button').forEach((item) => {
+      item.addEventListener('click', () => {
+        if (!navMenu.classList.contains('hidden')) {
+          navMenu.classList.add('hidden');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Toast Notification Helper
+    const toastBanner = document.getElementById('toast-banner');
+    let toastTimer = null;
+    function showToast(message) {
+      toastBanner.textContent = message;
+      toastBanner.classList.remove('opacity-0', 'translate-y-4');
+      toastBanner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.add('opacity-0', 'translate-y-4');
+        toastBanner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Copy Code Buttons (with iframe-safe execCommand fallback)
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const codeNode = document.getElementById(targetId);
+        if (!codeNode) return;
+
+        const textToCopy = codeNode.textContent;
+        const textarea = document.createElement('textarea');
+        textarea.value = textToCopy;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          document.execCommand('copy');
+          const originalLabel = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('bg-brand', 'text-white');
+          showToast('Code snippet copied to clipboard!');
+          setTimeout(() => {
+            btn.textContent = originalLabel;
+            btn.classList.remove('bg-brand', 'text-white');
+          }, 1800);
+        } catch (err) {
+          showToast('Unable to copy automatically. Please select and copy.');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      });
+    });
+
+    // Download Helpers for index.html and styles.css
+    function downloadTextFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`Downloading ${filename}...`);
+    }
+
+    document.getElementById('sidebar-download-html-btn').addEventListener('click', () => {
+      downloadTextFile('index.html', FINISHED_LANDING_PAGE_HTML, 'text/html;charset=utf-8');
+    });
+    document.getElementById('main-download-html-btn').addEventListener('click', () => {
+      downloadTextFile('index.html', FINISHED_LANDING_PAGE_HTML, 'text/html;charset=utf-8');
+    });
+    document.getElementById('sidebar-download-css-btn').addEventListener('click', () => {
+      downloadTextFile('styles.css', FINISHED_STYLES_CSS, 'text/css;charset=utf-8');
+    });
+    document.getElementById('main-download-css-btn').addEventListener('click', () => {
+      downloadTextFile('styles.css', FINISHED_STYLES_CSS, 'text/css;charset=utf-8');
+    });
+
+    // Student Progress Checklist (Synced across Sidebar + Step Cards + localStorage)
+    const STORAGE_KEY = 'tailwind_landing_tutorial_progress_v2';
+    const stepIds = ['step-1', 'step-2', 'step-3', 'step-4', 'step-5', 'step-6', 'step-7', 'step-8', 'step-9'];
+    let completedSteps = {};
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) completedSteps = JSON.parse(saved);
+    } catch (e) {
+      completedSteps = {};
+    }
+
+    function updateProgressUI() {
+      let count = 0;
+      stepIds.forEach((stepId) => {
+        const isDone = Boolean(completedSteps[stepId]);
+        if (isDone) count++;
+
+        const sidebarCheckbox = document.querySelector(`[data-step-check="${stepId}"]`);
+        const articleCheckbox = document.querySelector(`[data-step-sync="${stepId}"]`);
+        const tocLink = document.querySelector(`[data-toc-link="${stepId}"]`);
+
+        if (sidebarCheckbox) sidebarCheckbox.checked = isDone;
+        if (articleCheckbox) articleCheckbox.checked = isDone;
+        if (tocLink) {
+          if (isDone) {
+            tocLink.classList.add('line-through', 'text-espresso/45');
+            tocLink.classList.remove('text-espresso');
+          } else {
+            tocLink.classList.remove('line-through', 'text-espresso/45');
+            tocLink.classList.add('text-espresso');
+          }
+        }
+      });
+
+      const pct = Math.round((count / stepIds.length) * 100);
+      document.getElementById('progress-badge').textContent = `${count} / ${stepIds.length} Done`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(completedSteps));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    stepIds.forEach((stepId) => {
+      const sidebarCheckbox = document.querySelector(`[data-step-check="${stepId}"]`);
+      const articleCheckbox = document.querySelector(`[data-step-sync="${stepId}"]`);
+
+      [sidebarCheckbox, articleCheckbox].forEach((cb) => {
+        if (!cb) return;
+        cb.addEventListener('change', (e) => {
+          completedSteps[stepId] = e.target.checked;
+          updateProgressUI();
+          if (e.target.checked) {
+            showToast(`Marked ${stepId.replace('-', ' ').toUpperCase()} complete!`);
+          }
+        });
+      });
+    });
+
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      completedSteps = {};
+      updateProgressUI();
+      showToast('Lab checklist progress reset.');
+    });
+
+    updateProgressUI();
+
+    // Active Table of Contents Highlight on Scroll
+    const sections = [...stepIds, 'complete-code']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    function highlightActiveSection() {
+      const scrollPos = window.scrollY + 140;
+      let currentId = sections[0]?.id;
+
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      }
+
+      document.querySelectorAll('[data-toc-link]').forEach((link) => {
+        const isCurrent = link.getAttribute('data-toc-link') === currentId;
+        const parentRow = link.closest('.toc-item') || link;
+        if (isCurrent) {
+          parentRow.classList.add('bg-amber/40');
+          link.classList.add('font-bold', 'text-rust');
+        } else {
+          parentRow.classList.remove('bg-amber/40');
+          link.classList.remove('font-bold', 'text-rust');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', highlightActiveSection, { passive: true });
+    highlightActiveSection();
+
+    // Live Preview Modal Controls
+    const previewModal = document.getElementById('preview-modal');
+    const previewIframe = document.getElementById('preview-iframe');
+    const closePreviewBtn = document.getElementById('close-preview-btn');
+    const reloadPreviewBtn = document.getElementById('reload-preview-btn');
+
+    function openLivePreview() {
+      previewIframe.srcdoc = buildPreviewDocument();
+      previewModal.showModal();
+    }
+
+    document.querySelectorAll('[data-open-preview]').forEach((btn) => {
+      btn.addEventListener('click', openLivePreview);
+    });
+
+    closePreviewBtn.addEventListener('click', () => {
+      previewModal.close();
+      previewIframe.srcdoc = '';
+    });
+
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) {
+        previewModal.close();
+        previewIframe.srcdoc = '';
+      }
+    });
+
+    reloadPreviewBtn.addEventListener('click', () => {
+      previewIframe.srcdoc = '';
+      setTimeout(() => {
+        previewIframe.srcdoc = buildPreviewDocument();
+      }, 50);
+    });
+
+    // Viewport Switcher inside Live Preview Modal
+    document.querySelectorAll('.viewport-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const width = btn.getAttribute('data-viewport');
+        previewIframe.style.width = width;
+        document.querySelectorAll('.viewport-btn').forEach((b) => {
+          b.classList.remove('bg-brand', 'text-white');
+          b.classList.add('bg-espresso', 'text-surface');
+        });
+        btn.classList.remove('bg-espresso', 'text-surface');
+        btn.classList.add('bg-brand', 'text-white');
+      });
+    });
+  </script>
+</body>
+</html>
